@@ -14,3 +14,11 @@ python -m ball_lab run --policy step --delay-ms 40 --noise-mm 2 --predict
 ~~~
 
 [训练说明](training.md) 提供从头训练、续训、导出和渲染流程。[跳下视频](../media/A3-Dismount-20s.mp4) 来自另一个混合控制器，跳下部分单独优化。不能把它归到 PPO 的能力里。
+
+## 从地面上球
+
+[原速完整视频](../media/mount-full.mp4) · [慢放短片](../media/mount-short.mp4) · [算法与复现](mount.md)
+
+机器人从地面深蹲起跳，向后跳上自由球，再起身。前 1.58 秒由离线优化的关节目标控制，之后由 PPO 接管。原平衡策略接手后 0.80 秒失稳，新策略跑满 30 秒。球仍在缓慢移动。上身锁定，没有用手攀爬。
+
+在项目根目录运行 python -m ball_lab.mount balance catch_0825 即可比较。球靠近 5 毫米就可能导致失败，用 python -m ball_lab.mount --offset-mm 5 可以复现。

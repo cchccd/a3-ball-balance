@@ -16,7 +16,7 @@ from .gpu import init
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("stage", choices=["ppo", "step", "track", "lift"])
+    parser.add_argument("stage", choices=["ppo", "step", "track", "lift", "catch"])
     parser.add_argument("--envs", type=int, default=1024)
     parser.add_argument("--until", type=int, default=1200)
     parser.add_argument("--resume", type=Path)
@@ -41,8 +41,17 @@ def train(args, N, total, stage):
     s0 = torch.tensor(m.qpos0, device=dev, dtype=torch.float32)
     s0[2] = 2.24783
     s0[7:19] = pose
-    q[:] = s0
-    v.zero_()
+    reset_q, reset_v = s0, torch.zeros_like(v[0])
+    if stage == "catch":
+        import numpy as np
+
+        from ball_lab import WEIGHTS
+
+        with np.load(WEIGHTS / "mount.npz") as src:
+            reset_q = torch.as_tensor(src["q"], device=dev, dtype=q.dtype)
+            reset_v = torch.as_tensor(src["v"], device=dev, dtype=v.dtype)
+    q[:] = reset_q
+    v[:] = reset_v
     c[:] = pose
     warm.zero_()
     pi = mlp(12).to(dev)
@@ -119,8 +128,9 @@ def train(args, N, total, stage):
                     | ~torch.isfinite(v).all(1)
                 )
                 done = bad | (age >= 1500)
-                speed = (v[:, 0] - 0.07 * level).square() + v[:, 1].square()
-                ball = (v[:, 18] - 0.07 * level).square() + v[:, 19].square()
+                target_speed = 0.0 if stage == "catch" else 0.07 * level
+                speed = (v[:, 0] - target_speed).square() + v[:, 1].square()
+                ball = (v[:, 18] - target_speed).square() + v[:, 19].square()
                 reward = (
                     0.25
                     + 0.35 * torch.exp(-80 * tilt - 55 * off)
@@ -135,7 +145,7 @@ def train(args, N, total, stage):
                 gap = (xyz[:, 1:27].view(N, 2, 13, 3) - xyz[:, 27, None, None, :]).norm(
                     dim=-1
                 ).amin(2) - 0.615
-                if stage == "ppo":
+                if stage in ("ppo", "catch"):
                     R[j] = torch.where(bad, -torch.ones_like(age), reward.clamp(-1, 1))
                 elif stage in ("track", "lift"):
                     err = (gap - clearance).square().sum(1)
@@ -173,10 +183,10 @@ def train(args, N, total, stage):
                     peak.masked_fill_(done[:, None], 0)
                     R[j] = torch.where(bad, -torch.ones_like(age), reward.clamp(-1, 4))
                 D[j] = done.float()
-                q[:] = torch.where(done[:, None], s0, q)
+                q[:] = torch.where(done[:, None], reset_q, q)
                 rand = torch.randn(N, 2, device=dev) * (0.008 + 0.035 * level)
-                v.masked_fill_(done[:, None], 0)
-                v[:, :2] = torch.where(done[:, None], rand, v[:, :2])
+                v[:] = torch.where(done[:, None], reset_v, v)
+                v[:, :2] = torch.where(done[:, None], rand + reset_v[:2], v[:, :2])
                 warm.masked_fill_(done[:, None], 0)
                 prev = torch.where(done[:, None], 0.0, act)
                 age.masked_fill_(done, 0)
@@ -226,7 +236,7 @@ def train(args, N, total, stage):
             )
             if not math.isfinite(stats[4]):
                 raise ValueError("nonfinite")
-        if k % 50 == 0 or k == total:
+        if k % (25 if stage == "catch" else 50) == 0 or k == total:
             save(k)
 
 

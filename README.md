@@ -1,5 +1,17 @@
 # Ball Lab · A3 Ultra
 
+## Getting on the ball
+
+[16 s clip with slow replay](media/mount-short.mp4) · [Uncut run](media/mount-full.mp4) · [How it works](docs/mount.md) · [Run the controller](ball_lab/mount.py)
+
+A3 starts in a deep squat on the floor, jumps backward onto a free sphere and stands up. Optimized joint targets handle the first 1.58 s. A PPO controller trained on the moving landing state then balances for 30 s. The ball keeps rolling. Seven of eleven tested starting offsets reached the time limit.
+
+[![A3 in flight before first foot contact](media/mount-air.jpg)](media/mount-short.mp4)
+
+Run **python -m ball_lab.mount** after installing the CPU requirements below.
+
+## Starting on the ball
+
 **Can a humanoid take alternating steps on a ball that rolls under its feet?** Two policies start from the same balance checkpoint. The first learns to glide. The second gets a larger knee bend and a bonus for keeping the other foot close to the ball.
 
 [Watch the 12 s comparison](media/footwork.mp4) · [Sensor failures](media/PPO-sensor-test.mp4) · [Separate hybrid dismount](media/A3-Dismount-20s.mp4) · [中文说明](docs/zh.md)
@@ -56,6 +68,6 @@ Both relative XY and ball velocity are delayed. The first sample is held until t
 
 ## Scope and credits
 
-Simulation only. The robot starts on a 1.2 m diameter, 35 kg unpowered sphere. The upper body is locked. Twelve leg joints use position servos. Policies receive privileged simulator state. The reference is procedural, with no motion capture or MimicNow weights. No mounting, physical robot evaluation or camera-based ball tracking has been demonstrated.
+Simulation only. The original stepping tests start on a 1.2 m diameter, 35 kg unpowered sphere. The vault starts on the floor. The upper body is locked. Twelve leg joints use position servos. Policies receive privileged simulator state. The reference is procedural, with no motion capture or MimicNow weights. No physical robot evaluation or camera-based ball tracking has been demonstrated.
 
 Inspired by AGIBOT X2. Adapted from [AGIBOT A3 Ultra T3.0](https://github.com/AgibotTech/A3-A3U-robot-model/tree/4a7d69bd5d09a1d4f92e3954dcd60bfbb98d2a77) with fixed upper joints, modified actuation and collision geometry, floor, sphere and cameras. [MulanPSL-2.0](LICENSE). Videos are original simulation renders.
