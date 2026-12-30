@@ -1,6 +1,16 @@
 # Ball Lab · A3 Ultra
 
-## Getting on the ball
+## Can PPO learn the jump too?
+
+[16 s video with slow replay](media/jump-short.mp4) · [Uncut test](media/jump-full.mp4) · [Training and results](docs/jump.md) · [Controller](ball_lab/jump.py)
+
+A3 jumps backward from a floor squat, lands on a freely rolling sphere and balances for 30 seconds. Three PPO networks output the actions at 50 Hz. A timer switches networks at 0.42 and 1.22 seconds. No jump trajectory is loaded. Nine of eleven tested starting offsets reached the time limit.
+
+[![A3 in the air during the PPO jump](media/jump-air.jpg)](media/jump-short.mp4)
+
+Run **python -m ball_lab.jump** after installing the CPU requirements below. Try **python -m ball_lab.jump --offset-mm -10** to reproduce a failure.
+
+## Earlier experiment · Optimized takeoff
 
 [16 s clip with slow replay](media/mount-short.mp4) · [Uncut run](media/mount-full.mp4) · [How it works](docs/mount.md) · [Run the controller](ball_lab/mount.py)
 
