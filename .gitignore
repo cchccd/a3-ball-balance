@@ -1,0 +1,8 @@
+__pycache__/
+.venv*/
+runs/
+.ruff_cache/
+*.log
+training/hybrid/glide.npz
+training/hybrid/finish.npz
+sweep.csv.local

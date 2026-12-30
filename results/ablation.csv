@@ -1,0 +1,5 @@
+configuration,seconds,ball_dx_m,final_pelvis_height_m
+full,30.00,1.16432,2.2385
+no_network,3.56,0.08742,2.1268
+no_timed_offsets,1.48,-0.23145,2.1130
+no_linear_feedback,3.32,0.13297,2.1150
