@@ -1,12 +1,14 @@
-# Ball Lab · A3 Ultra
+# A3 Ultra Ball Balance
 
 ## Can A3 get onto the ball using its hands?
 
-[17 s contact replay](media/climb.mp4) | [Continuous test](media/climb-full.mp4) | [Results and instructions](docs/climb.md) | [PPO training](training/climb.py)
+[Download 17 s replay](media/climb.mp4?raw=true) | [Download continuous test](media/climb-full.mp4?raw=true) | [Results and instructions](docs/climb.md) | [PPO training](training/climb.py)
 
 From a floor crouch, A3 presses on the ball, tucks its legs, stands and balances for 30 seconds in one nominal simulation. Six PPO actors run in sequence. The transfer includes 182 ms without support. All eight small ball-position perturbations failed.
 
-[![A3 pressing on the sphere](media/climb.jpg)](media/climb.mp4)
+![A3 getting onto a rolling ball](media/previews/climb.gif)
+
+[Watch all 10 simulations](docs/videos.md)
 
 ## Can PPO learn the jump too?
 

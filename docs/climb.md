@@ -1,6 +1,8 @@
 # A hand-assisted mount on a rolling sphere
 
-[17 s edit](../media/climb.mp4) · [Continuous trial](../media/climb-full.mp4) · [Inference and audit](../ball_lab/climb.py) · [PPO curriculum](../training/climb.py)
+![A3 getting onto a rolling ball](../media/previews/climb.gif)
+
+[All 10 simulations](videos.md) · [Download 17 s edit](../media/climb.mp4?raw=true) · [Continuous trial](../media/climb-full.mp4?raw=true) · [Inference and audit](../ball_lab/climb.py) · [PPO curriculum](../training/climb.py)
 
 The question was whether the simulated A3 Ultra could start on the floor, put weight on its hands, bring its feet onto a free ball and stand. One fixed initialization worked. The robot still uses a dynamic push and loses contact during the transfer. A continuous supported climb remains unsolved.
 
