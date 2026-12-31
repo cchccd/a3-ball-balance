@@ -1,5 +1,13 @@
 # Ball Lab · A3 Ultra
 
+## Can A3 get onto the ball using its hands?
+
+[17 s contact replay](media/climb.mp4) | [Continuous test](media/climb-full.mp4) | [Results and instructions](docs/climb.md) | [PPO training](training/climb.py)
+
+From a floor crouch, A3 presses on the ball, tucks its legs, stands and balances for 30 seconds in one nominal simulation. Six PPO actors run in sequence. The transfer includes 182 ms without support. All eight small ball-position perturbations failed.
+
+[![A3 pressing on the sphere](media/climb.jpg)](media/climb.mp4)
+
 ## Can PPO learn the jump too?
 
 [16 s video with slow replay](media/jump-short.mp4) · [Uncut test](media/jump-full.mp4) · [Training and results](docs/jump.md) · [Controller](ball_lab/jump.py)
@@ -78,6 +86,6 @@ Both relative XY and ball velocity are delayed. The first sample is held until t
 
 ## Scope and credits
 
-Simulation only. The original stepping tests start on a 1.2 m diameter, 35 kg unpowered sphere. The vault starts on the floor. The upper body is locked. Twelve leg joints use position servos. Policies receive privileged simulator state. The reference is procedural, with no motion capture or MimicNow weights. No physical robot evaluation or camera-based ball tracking has been demonstrated.
+Simulation only. The original stepping tests start on a 1.2 m diameter, 35 kg unpowered sphere. The vault starts on the floor. The hand-assisted experiment restores five upper-body joints. Earlier experiments lock the upper body. Twelve leg joints use position servos. Policies receive privileged simulator state. The reference is procedural, with no motion capture or MimicNow weights. No physical robot evaluation or camera-based ball tracking has been demonstrated.
 
 Inspired by AGIBOT X2. Adapted from [AGIBOT A3 Ultra T3.0](https://github.com/AgibotTech/A3-A3U-robot-model/tree/4a7d69bd5d09a1d4f92e3954dcd60bfbb98d2a77) with fixed upper joints, modified actuation and collision geometry, floor, sphere and cameras. [MulanPSL-2.0](LICENSE). Videos are original simulation renders.
